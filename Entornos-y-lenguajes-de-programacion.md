@@ -35,8 +35,7 @@ print(sum)
 
 En primer lugar hay que instalar **Python** en el sistema operativo de tu ordenador (Windows, Mac OS o Linux).
 
-<details>
-<summary>**Instalar y ejecutar Python en Mac OS**</summary>
+* **Instalar y ejecutar Python en Mac OS**
 1. Ve a la página oficial de [descarga de Python](https://www.python.org/downloads) y haz clic sobre **Download Python 3.6.0** (Puede que veas un número de versión diferente).
 2. Cuando la descarga esté completada, abre el paquete y sigue las instrucciones. Verás un mensaje del estilo de "La instalación terminó satisfactoriamente" cuando Python se haya instalado correctamente.
 3. Es romendado descargar un buen editor de texto antes de comenzar. Si eres un principiante, te sugiero utilizar [Sublime Text](https://www.sublimetext.com/2). Es gratis.
@@ -45,10 +44,8 @@ En primer lugar hay que instalar **Python** en el sistema operativo de tu ordena
 6. Escribe el código y guarda de nuevo. Para principiantes, puedes copiar el código a continuación:
 `print("¡Hola Mundo!")`
 7. Ve a **Tool > Build** (Atajo: **CMD+B**). Verás la salida del programa en la parte inferior de la ventana de Sublime Text. ¡Enhorabuena!, has ejecutado tu primer programa en Python.
-</details>
 
-<details>
-<summary>**Instalar y ejecutar Python en Windows**</summary>
+ * **Instalar y ejecutar Python en Windows**
 1. Ve a la página oficial de [descarga de Python](https://www.python.org/downloads) y haz clic sobre **Download Python 3.6.0** (Puede que veas un número de versión diferente).
 2. Cuando la descarga esté completada, abre el paquete y sigue las instrucciones. Cuando se instala Python, un programa llamado **IDLE** es instalado al mismo tiempo. Éste provee una interfaz gráfica para trabajar con Python.
 3. Abre IDLE, copia el siguiente código y ejecútalo presionando _enter_. `print("¡Hola Mundo!")`
@@ -56,7 +53,6 @@ En primer lugar hay que instalar **Python** en el sistema operativo de tu ordena
 5. Escribe código Python (puedes copiar el código a continuación por ahora) y guarda (Atajo: **Ctrl+S**) con extensión **.py** como: hola.py o primer-programa.py
 `print("¡Hola Mundo!")`
 6. Ve a **Run > Run module** (Atajo: **F5**). Verás la salida del programa en la parte inferior de la ventana de Sublime Text. ¡Enhorabuena!, has ejecutado tu primer programa en Python.
-</details>
 
 ### Tu primer programa en Python
 
