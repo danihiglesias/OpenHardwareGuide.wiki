@@ -107,3 +107,36 @@ soy_el_padre:
     soy_otro_hijo:
         soy_otro_nieto
 ```
+
+### Gestión de dependencias
+
+Como se mencionó anteriormente, sobre la librería básica de Python se han creado gran variedad de bibliotecas que añaden funcionalidad añadida al lenguaje en gran diversidad de campos.
+
+Python provee una fácil solución para gestionar las dependencias y las librerías que se necesitan para llevar a cabo los propósitos del programador a partir de la herramienta de gestión de dependencias **pip**.
+
+Para instalar **pip** es necesario haber instalado Python en primer lugar como se ha explicado en secciones anteriores. A continuación solo debemos guardar el fichero [get-pip.py](https://bootstrap.pypa.io/get-pip.py) abrir una ventana de terminal en nuestro sistema operativo y ejecutar el siguiente comando desde el directorio donde hayamos guardado el fichero.
+
+```bash
+python get-pip.py
+```
+
+Una vez el programa haya instalado **pip** satisfactoriamente, podremos instalar cualquier paquete de Python (habitualmente alojados en [_Python Package Index_](https://pypi.python.org/pypi) o _PyPI_) utilizando una sencilla orden en la línea de comandos de nuestro sistema operativo tal y como se muestra a continuación:
+
+```bash
+pip install NombreDelPaquete
+```
+
+Para más información sobre cómo utilizar la herramienta **pip** podemos referirnos a su [guía de usuario](https://pip.pypa.io/en/stable/user_guide/).
+
+## GPIO en Raspberry Pi
+
+**GPIO (_General Purpose Input/Output_)** es un sistema de Entrada/Salida de propósito general. Se trata de una serie de conexiones que pueden ser utilizadas como entrada o salida según necesidades del desarrollador. Esta clase de pines están presentes en todos los modelos de Raspberry Pi y son la manera que ésta tiene de comunicarse con el exterior.
+
+Todos los pines de los diferentes modelos de la Raspberry Pi son _unbuffered_, esto es, no disponen de ningún sistema de protección frente a sobrevoltajes o picos de intensidad.
+
+Además, no todos los pines de la Raspberry Pi son iguales, como podemos ver en los siguientes puntos:
+
+* **Pines de alimentación:** se pueden encontrar pines de 5v, 3v3 (limitados a 50mA) y tierra, que aportan la alimentación eléctrica necesaria para tus circuitos. Te pueden servir a modo de fuente de alimentación, aunque siempre puedes utilizar otra fuente de tu elección.
+* **DNC (_Do Not Connect_):** son pines que no tienen función actualmente pero que en futuras implementaciones serán usados para otros fines. Este tipo de pines solo podemos encontrarlos en los modelos de Raspberry Pi más antiguos. En las actuales han sido marcados como GND (_ground_ o tierra).
+* **GPIO normales:** son conexiones configurables que pueden ser programados según la necesidad del proyecto que se esté llevando a cabo.
+* **GPIO especiales:** en esta clase de pines encontramos los destinados a la interfaz UART, con conexiones TXD y RXD para comunicaciones serie. También podemos encontrar otros como SDA, SCL, MOSI, MISO, SCLK, CE0, CE1, etc, de los cuales hablaremos más detenidamente.
