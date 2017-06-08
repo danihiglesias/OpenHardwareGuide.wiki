@@ -54,6 +54,12 @@ En primer lugar hay que instalar **Python** en el sistema operativo de tu ordena
 `print("¡Hola Mundo!")`
 6. Ve a **Run > Run module** (Atajo: **F5**). Verás la salida del programa en la parte inferior de la ventana de Sublime Text. ¡Enhorabuena!, has ejecutado tu primer programa en Python.
 
+* **Instalar y ejecutar Python en Linux**
+1. Python viene preinstalado en la mayoría de distribuciones Linux, tanto basadas en Ubuntu/Debian como las basadas en Red Hat/RHEL/CentOS.
+2. Para comprobar si está verdaderamente instalado solo tenemos que abrir una ventana de comandos _bash_ y ejecutar `python --version`. En caso de no obtener por salida de pantalla la versión de Python, deberemos instalarla.
+    + **Debian/Ubuntu:** ejecuta el comando `apt-cache search python | egrep "^python " --color` y de la salida de dicho comando (escogiendo la versión que prefiramos), instalamos el lenguaje utilizando el comando `sudo apt-get install pythonX.Y` donde _X.Y_ son el código de la versión a instalar.
+    + **Red Hat/RHEL/CentOS:** ejecuta el comando `sudo yum install python` y tras el proceso de instalación, Python ya debería estar instalado. Puedes siempre comprobarlo ejecutando el comando `python --version`.
+ 
 ### Tu primer programa en Python
 
 Comúnmente, un programa llamado "Hola Mundo" es usado para introducir un nuevo lenguaje de programación a principiantes. Un programa "Hola Mundo" es un programa simple que imprime "Hola Mundo".
@@ -140,3 +146,86 @@ Además, no todos los pines de la Raspberry Pi son iguales, como podemos ver en 
 * **DNC (_Do Not Connect_):** son pines que no tienen función actualmente pero que en futuras implementaciones serán usados para otros fines. Este tipo de pines solo podemos encontrarlos en los modelos de Raspberry Pi más antiguos. En las actuales han sido marcados como GND (_ground_ o tierra).
 * **GPIO normales:** son conexiones configurables que pueden ser programados según la necesidad del proyecto que se esté llevando a cabo.
 * **GPIO especiales:** en esta clase de pines encontramos los destinados a la interfaz UART, con conexiones TXD y RXD para comunicaciones serie. También podemos encontrar otros como SDA, SCL, MOSI, MISO, SCLK, CE0, CE1, etc, de los cuales hablaremos más detenidamente.
+
+### Esquemas GPIO según el modelo de Raspberry Pi
+
+Como se ha indicado en la sección anterior, no todos los modelos y revisiones de Raspberry Pi disponen de los mismos esquemas GPIO. Por esta misma razón y, para ofrecerte un esquema general de cada modelo, presentamos los diagramas de pines para cada modelo disponible.
+
+#### Model B (Rev 1.0)
+
+[[https://github.com/danihiglesias/OpenHardwareGuide/blob/master/Resources/Images/Section-9/gpio-model-b.jpg]]
+
+#### Model A/B (Rev 2.0)
+
+[[https://github.com/danihiglesias/OpenHardwareGuide/blob/master/Resources/Images/Section-9/gpio-model-a-b.jpg]]
+
+#### Model A+, B+, 2 y 3
+
+[[https://github.com/danihiglesias/OpenHardwareGuide/blob/master/Resources/Images/Section-9/gpio-model-a-b-plus-2.jpg]]
+
+### Control de GPIO en Raspberry Pi usando Python
+
+Hemos realizado una breve introducción a Python debido a que es el lenguaje de programación más sencillo para programar y debido a la gran cantidad de librerías y utilidades de terceros que aporta.
+
+Para el control de todos los puertos GPIO de nuestra Raspberry Pi utilizaremos Python como lenguaje de progrmación junto con la librería [RPi.GPIO](https://pypi.python.org/pypi/RPi.GPIO), que nos permite el acceso que necesitamos para programar los diferentes pines GPIO de la Rasberry Pi.
+
+#### Instalación de RPi.GPIO
+
+Tras haber instalado Python y la utilidad **pip** de gestión de dependencias, la instalación de la librería se reduce a la ejecución de un único comando:
+
+```bash
+pip install RPi.GPIO
+```
+Tras la ejecución y la instalación de la librería, ya estará lista para ser utilizada.
+
+#### Ejercicio 0
+
+En este ejercicio previo, comprobaremos si toda la instalación ha sido correcta y aprenderemos los comandos básicos para la ejecución de órdenes a través de los puertos GPIO de la Raspberry Pi.
+
+Para este ejercicio necesitaremos:
+* Dos LED
+* Cable de cobre
+* Dos resistencias 1KOhm
+* Una placa de pruebas o _protoboard_
+* Raspberry Pi
+
+En primer lugar, conectaremos nuestros cables de alimentación, tierra y los LEDs junto con las resistencias como se puede apreciar en la figura a continuación. Además, deberemos conectarlos a la nuestra placa Raspberry Pi de manera que utilicemos **dos pines GPIO genéricos** y un único pin para **tierra**.
+
+[[https://github.com/danihiglesias/OpenHardwareGuide/blob/master/Resources/Images/Section-9/tutorial-gpio-raspberry-pi-python-led.png]]
+
+Una vez todo conectado, podemos proceder a hacer nuestro pequeño programa que hará parpadear alternativamente los dos LEDs sobre la placa.
+
+1. Creamos un nuevo archivo Python: `sudo nano ejercicio0.py`
+2. Importamos las librerías necesarias al comienzo de nuestro fichero (que podemos editar con el programa que prefiramos) y determinamos de qué modo van a funcionar los pines que hemos utilizado al colocar los cables sobre nuestra placa.
+```python
+import RPi.GPIO as GPIO # por cuestión de simplicidad
+import time
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(17, GPIO.OUT) # utilizamos el pin 17 como salida
+GPIO.setup(27, GPIO.OUT) # utilizamos el pin 27 como salida
+```
+3. Creamos una función que ejecute un bucle que encienda y apague los LEDs.
+```python
+def parpadea(segundos):
+    if type(segundos) is int:
+        print("Ejecucion iniciada")
+        iteracion = 0
+        while iteracion < segundos:
+            GPIO.output(17, True) # enciendo el 17
+            GPIO.output(27, False) # apago el 27
+            time.sleep(1) # esperamos 1 segundo
+            GPIO.output(17, False) # apago el 17
+            GPIO.output(27, True) # enciendo el 27
+            time.sleep(1) # esperamos 1 segundo
+            iteracion = iteracion + 2 # han pasado 2 segundos.
+        print("Ejecucion finalizada")
+        GPIO.cleanup()
+    else:
+        raise Exception("segundos debe ser un numero entero")
+```
+4. En nuestro fichero donde hemos definido la funcion descrita anteriormente, añadimos lo siguiente:
+```python
+if __name__ = "__main__":
+    blink(segundos=30)
+```
+5. Ejecutamos nuestro script Python: `sudo python ejercicio0.py`
