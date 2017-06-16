@@ -1,1 +1,1 @@
-Welcome to the OpenHardwareGuide wiki!
+Guía didáctica sobre dispositivos hardware de código abierto para estudiantes de ingeniería
