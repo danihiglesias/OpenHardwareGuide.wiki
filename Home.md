@@ -2,6 +2,10 @@
 
 ## Convocatoria de Innovación Docente – Curso 2016‐2017
 
-
-
 [[https://bisite.usal.es/archivos/usal_en_ver.png]]
+
+* Daniel Hernández de la Iglesia
+*  Alfonso González Briones
+*  Álvaro Lozano Murciego
+*  Alberto López Barriuso
+*  Jorge Revuelta Herrero
