@@ -4,7 +4,7 @@
 
 [[https://bisite.usal.es/archivos/usal_en_ver.png]]
 
-* Daniel Hernández de la Iglesia
+* Daniel Hernández de la Iglesia (Coordinador)
 *  Alfonso González Briones
 *  Álvaro Lozano Murciego
 *  Alberto López Barriuso
